@@ -9,8 +9,8 @@ export interface ZxcvbnPluginOptions {
 }
 
 const ERROR_CODES = defineErrorCodes({
-	PASSWORD_TOO_WEAK:
-		"The password you entered is too weak. Please choose a stronger password.",
+  PASSWORD_TOO_WEAK:
+    "The password you entered is too weak. Please choose a stronger password."
 })
 
 export const zxcvbnPlugin = (
@@ -36,7 +36,7 @@ export const zxcvbnPlugin = (
         if (result.feedback.suggestions?.length)
           message += ` ${result.feedback.suggestions.join(" ")}`
       }
-      throw new APIError("BAD_REQUEST", { message, code: "PASSWORD_TOO_WEAK" } )
+      throw new APIError("BAD_REQUEST", { message, code: "PASSWORD_TOO_WEAK" })
     }
   }
 
