@@ -1,6 +1,6 @@
 # better-auth-plugin-zxcvbn
 
-A Better Auth plugin that validates password strength using [zxcvbn](https://github.com/zxcvbn-ts/zxcvbn).
+A Better Auth plugin that validates password strength using [zxcvbn-ts](https://github.com/zxcvbn-ts/zxcvbn).
 
 ## Installation
 
@@ -10,6 +10,8 @@ npm install better-auth-plugin-zxcvbn
 pnpm add better-auth-plugin-zxcvbn
 # or
 yarn add better-auth-plugin-zxcvbn
+# or
+bun add better-auth-plugin-zxcvbn
 ```
 
 ## Usage
@@ -63,23 +65,6 @@ The plugin automatically validates passwords during:
 - Rejects common passwords (password, 123456, etc.)
 - Rejects patterns and sequences
 - Provides helpful feedback messages when validation fails
-
-## Error Handling
-
-When a password is too weak, the plugin throws an `APIError` with:
-- Status: `BAD_REQUEST`
-- Message: Includes specific feedback from zxcvbn (e.g., "Add another word or two. Uncommon words are better.")
-
-Example error response:
-
-```json
-{
-  "error": {
-    "status": 400,
-    "message": "The provided password is too weak. Add another word or two. Uncommon words are better."
-  }
-}
-```
 
 ## Examples
 

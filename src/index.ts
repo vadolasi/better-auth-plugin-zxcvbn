@@ -1,16 +1,16 @@
 import type { BetterAuthPlugin } from "@better-auth/core"
 import { defineErrorCodes } from "@better-auth/core/utils"
-import { zxcvbnAsync, zxcvbnOptions } from "@zxcvbn-ts/core"
+import { type Options, zxcvbnAsync, zxcvbnOptions } from "@zxcvbn-ts/core"
 import * as zxcvbnCommonPackage from "@zxcvbn-ts/language-common"
 import { APIError } from "better-auth/api"
 
 export interface ZxcvbnPluginOptions {
-  zxcvbnOptionsOverride?: Partial<typeof zxcvbnOptions>
+  zxcvbnOptionsOverride?: Options
 }
 
 const ERROR_CODES = defineErrorCodes({
-	PASSWORD_TOO_WEAK:
-		"The password you entered is too weak. Please choose a stronger password.",
+  PASSWORD_TOO_WEAK:
+    "The password you entered is too weak. Please choose a stronger password."
 })
 
 export const zxcvbnPlugin = (
@@ -27,8 +27,8 @@ export const zxcvbnPlugin = (
     })
   }
 
-  async function validate(password: string) {
-    const result = await zxcvbnAsync(password)
+  async function validate(password: string, userInputs?: (string | number)[]) {
+    const result = await zxcvbnAsync(password, userInputs)
     if (result.score < 3) {
       let message = "The provided password is too weak."
       if (result.feedback) {
@@ -36,7 +36,7 @@ export const zxcvbnPlugin = (
         if (result.feedback.suggestions?.length)
           message += ` ${result.feedback.suggestions.join(" ")}`
       }
-      throw new APIError("BAD_REQUEST", { message, code: "PASSWORD_TOO_WEAK" } )
+      throw new APIError("BAD_REQUEST", { message, code: "PASSWORD_TOO_WEAK" })
     }
   }
 
@@ -47,7 +47,10 @@ export const zxcvbnPlugin = (
         context: {
           password: {
             ...ctx.password,
-            validate
+            async hash(password) {
+              await validate(password)
+              return ctx.password.hash(password)
+            }
           }
         }
       }

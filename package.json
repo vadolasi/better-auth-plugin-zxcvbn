@@ -1,6 +1,6 @@
 {
 	"name": "better-auth-plugin-zxcvbn",
-	"version": "0.1.0",
+	"version": "1.0.0",
 	"description": "A Better Auth plugin that validates password strength using zxcvbn",
 	"author": "Vitor Daniel",
 	"license": "MIT",
